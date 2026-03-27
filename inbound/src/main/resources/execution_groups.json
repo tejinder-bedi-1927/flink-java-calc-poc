@@ -1,0 +1,24 @@
+[
+  {
+    "executionGroup": "LDR",
+    "processor": "MainProcessor",
+    "processorOptions": {
+      "extract_before_read": "true"
+    },
+    "fileId": "FILE-12345",
+    "fileName": "sample_txn",
+    "csi": "CSI_163186",
+    "layoutType": "LDR",
+    "runTypeSet": [
+      "DAILY",
+      "MONTHLY"
+    ],
+    "productType": "BBK",
+    "aggregationSourceType": "",
+    "priority": "NA",
+    "originationCode": "ca",
+    "effectiveStatus": "ACTIVE"
+  }
+
+
+]
