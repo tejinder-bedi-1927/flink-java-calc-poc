@@ -1,0 +1,20 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="FinanceInbound" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+    <envs>
+      <env name="INPUT_DATA_FILES_PATH" value="D:\Workspace\codebase\tejinder-bedi-1927\flink-java-calc-poc\data\" />
+    </envs>
+    <module name="inbound" />
+    <option name="PROGRAM_PARAMETERS" value="FinanceInbound:eyJSVU5fVFlQRSI6IkRBSUxZIiwgIlJFUE9SVElOR19QRVJJT0QiOiIyMDI1MDMyNSJ9" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="com.example.core.Application" />
+    <option name="VM_PARAMETERS" value="--add-opens java.base/java.util=ALL-UNNAMED" />
+    <extension name="coverage">
+      <pattern>
+        <option name="PATTERN" value="com.example.core.*" />
+        <option name="ENABLED" value="true" />
+      </pattern>
+    </extension>
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

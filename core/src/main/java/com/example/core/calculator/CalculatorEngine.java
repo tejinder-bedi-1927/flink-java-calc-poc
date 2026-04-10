@@ -150,25 +150,46 @@ public class CalculatorEngine<I, O> {
                                 + " but Calculator expects "
                                 + typeArgs[0].getTypeName());
             }
-        }
 
-        Class<?> applyReturnType =
-                Arrays.stream(calculator.getClass().getMethods())
-                        .filter(m -> m.getName().equals("apply"))
-                        .findFirst()
-                        .orElseThrow(() ->
-                                new IllegalStateException(
-                                        "Calculator missing apply()"))
-                        .getReturnType();
+            // Get the expected return type from generics
+            Class<?> expectedReturnType;
+            if (typeArgs[1] instanceof Class<?> cls) {
+                expectedReturnType = cls;
+            } else if (typeArgs[1] instanceof java.lang.reflect.ParameterizedType pt) {
+                expectedReturnType = (Class<?>) pt.getRawType();
+            } else {
+                throw new IllegalStateException("Unsupported return type: " + typeArgs[1]);
+            }
 
-        if (!field.getType().isAssignableFrom(applyReturnType)) {
-            throw new IllegalStateException(
-                    "Type mismatch. Field "
-                            + field.getName()
-                            + " expects "
-                            + field.getType().getSimpleName()
-                            + " but calculator returns "
-                            + applyReturnType.getSimpleName());
+            if (!field.getType().isAssignableFrom(expectedReturnType)) {
+                throw new IllegalStateException(
+                        "Type mismatch. Field "
+                                + field.getName()
+                                + " expects "
+                                + field.getType().getSimpleName()
+                                + " but calculator returns "
+                                + expectedReturnType.getSimpleName());
+            }
+        } else {
+            // Fallback to method return type if no generics
+            Class<?> applyReturnType =
+                    Arrays.stream(calculator.getClass().getMethods())
+                            .filter(m -> m.getName().equals("apply"))
+                            .findFirst()
+                            .orElseThrow(() ->
+                                    new IllegalStateException(
+                                            "Calculator missing apply()"))
+                            .getReturnType();
+
+            if (!field.getType().isAssignableFrom(applyReturnType)) {
+                throw new IllegalStateException(
+                        "Type mismatch. Field "
+                                + field.getName()
+                                + " expects "
+                                + field.getType().getSimpleName()
+                                + " but calculator returns "
+                                + applyReturnType.getSimpleName());
+            }
         }
 
         return calculator;

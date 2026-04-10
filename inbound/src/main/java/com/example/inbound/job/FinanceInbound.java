@@ -1,5 +1,6 @@
 package com.example.inbound.job;
 
+import com.example.DataLoadService;
 import com.example.core.api.Job;
 import com.example.core.common.RunType;
 import com.example.core.common.Status;
@@ -42,6 +43,9 @@ public class FinanceInbound implements Job {
 
     @Autowired
     SpringEnvUtil envUtil;
+
+    @Autowired
+    DataLoadService dataLoadService;
 
 
     @Override

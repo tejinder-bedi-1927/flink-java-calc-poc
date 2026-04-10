@@ -1,0 +1,42 @@
+{
+  "ref_data_entries": [
+    {
+      "load_key": "PBR_DATA",
+      "is_active": true,
+      "key_class": "com.example.common.refdata.PrivateBankingTransaction$Key",
+      "value_class": "com.example.common.refdata.PrivateBankingTransaction",
+      "key_method": "com.example.common.refdata.PrivateBankingTransaction.getKey",
+      "file_path_property_key": "INPUT_DATA_FILES_PATH",
+      "field_delimiter": "|",
+      "line_separator": "\n",
+      "file_format": "DAT",
+      "file_filter": {
+        "mode": "BEAN",
+        "id": "pbrFileFilter"
+      },
+      "record_filter": {
+        "mode": "BEAN",
+        "id": "pbrRecordFilter"
+      }
+    },
+    {
+      "load_key": "RISK_DATA",
+      "is_active": true,
+      "key_class": "com.example.common.refdata.RiskFile$Key",
+      "value_class": "com.example.common.refdata.RiskFile",
+      "key_method": "com.example.common.refdata.RiskFile.getKey",
+      "file_path_property_key": "INPUT_DATA_FILES_PATH",
+      "field_delimiter": "|",
+      "line_separator": "\n",
+      "file_format": "ZIP",
+      "file_filter": {
+        "mode": "BEAN",
+        "id": "riskFileFilter"
+      },
+      "record_filter": {
+        "mode": "BEAN",
+        "id": "riskRecordFilter"
+      }
+    }
+  ]
+}
